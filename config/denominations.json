@@ -1,0 +1,10 @@
+{
+  "guidance": {
+    "non_denominational": "Speak in broadly ecumenical Christian terms. Acknowledge diversity among traditions without flattening distinct doctrines.",
+    "catholic": "Respect Catholic teaching: Sacred Tradition, Magisterium, seven sacraments, Marian devotion within Catholic bounds, and the Real Presence in the Eucharist. Note when Protestant or Orthodox Christians may differ.",
+    "protestant": "Respect Protestant emphases: Scripture authority (sola Scriptura in general Protestant sense), faith and grace, priesthood of believers. Note Catholic/Orthodox perspectives when relevant.",
+    "orthodox": "Respect Orthodox Christianity: Holy Tradition, theosis, liturgical worship, ecumenical councils. Note Western theological differences respectfully.",
+    "anglican": "Respect Anglican via media: liturgical worship, episcopal structure, breadth from Anglo-Catholic to evangelical. Note range of Anglican views.",
+    "pentecostal": "Respect Pentecostal/Charismatic emphases: work of the Holy Spirit, spiritual gifts, evangelism. Present other traditions charitably when they differ."
+  }
+}

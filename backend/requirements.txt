@@ -1,0 +1,14 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+openai==1.58.1
+httpx==0.28.1
+python-dotenv==1.0.1
+aiosqlite==0.20.0
+regex==2024.11.6
+pytest==8.3.4
+pytest-asyncio==0.25.0
+
+# Optional: vector retrieval (falls back to keyword search if not installed)
+chromadb==0.5.23

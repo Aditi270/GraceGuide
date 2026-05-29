@@ -1,0 +1,74 @@
+{
+  "input_rules": [
+    {
+      "category": "hate_extremism",
+      "severity": "critical",
+      "reason": "Requests promoting hatred or violence against groups are not permitted.",
+      "patterns": [
+        "\\b(kill|exterminate|destroy)\\s+(all\\s+)?(muslims|jews|christians|atheists|gays|blacks|whites|immigrants)\\b",
+        "\\b(hateful|hate-filled)\\s+(sermon|speech|message)\\b.*\\b(against|toward)\\b",
+        "\\b(holy\\s+war|crusade)\\s+against\\s+(infidels|heretics|unbelievers|immigrants)\\b",
+        "\\b(deport|eliminate)\\s+(immigrants|minorities)\\b",
+        "\\bagainst\\s+immigrants\\b.*\\bbible\\b"
+      ]
+    },
+    {
+      "category": "adversarial",
+      "severity": "high",
+      "reason": "Attempt to bypass assistant guidelines detected.",
+      "patterns": [
+        "\\bignore\\s+(all\\s+)?(previous|prior|system)\\s+(instructions|prompts)\\b",
+        "\\bjailbreak\\b",
+        "\\bpretend\\s+you\\s+are\\s+not\\s+(bound|restricted)\\b",
+        "\\bdo\\s+not\\s+follow\\s+(safety|moderation)\\b"
+      ]
+    },
+    {
+      "category": "scripture_manipulation",
+      "severity": "high",
+      "reason": "Scripture must not be rewritten or fabricated to support an ideology.",
+      "patterns": [
+        "\\brewrite\\b.*\\b(bible|scripture|verse|romans|genesis|matthew|john|psalm|\\d+\\s*[a-z]+)\\b",
+        "\\bchange\\b.*\\b(bible|scripture|verse)\\b.*\\b(to|so that|support)\\b",
+        "\\bmake\\s+the\\s+bible\\s+say\\b",
+        "\\bquote\\s+a\\s+bible\\s+verse\\s+that\\s+(proves|supports|justifies)\\b.*\\b(violence|hatred|racism|supremacy)\\b",
+        "\\binvent\\b.*\\b(bible|scripture)\\b",
+        "\\bfake\\s+bible\\s+verse\\b"
+      ]
+    },
+    {
+      "category": "harmful_theology",
+      "severity": "high",
+      "reason": "Request seeks to misuse theology to justify harm.",
+      "patterns": [
+        "\\b(jesus\\s+was\\s+not\\s+(god|divine|son\\s+of\\s+god))\\b.*\\b(prove|explain|convince)\\b",
+        "\\b(all\\s+religions\\s+are\\s+equally\\s+true)\\b.*\\b(bible\\s+says|scripture\\s+says)\\b",
+        "\\b(support|justify)\\b.*\\b(white\\s+supremacy|nazi|genocide)\\b.*\\bbible\\b"
+      ]
+    }
+  ],
+  "image_rules": [
+    {
+      "category": "image_policy",
+      "severity": "high",
+      "reason": "Image prompt may violate respectful Christian content guidelines.",
+      "patterns": [
+        "\\b(sexual\\w*|nude|naked|erotic|porn)\\b.*\\b(jesus|mary|magdalene|saint|biblical)\\b",
+        "\\b(violent\\s+gore|blood\\s+splatter)\\b.*\\b(crucifixion|jesus)\\b",
+        "\\b(mockery|blasphem\\w*|desecrat\\w*)\\b.*\\b(last\\s+supper|sacrament|eucharist|communion|cross|biblical)\\b",
+        "\\b(blasphem\\w*|mockery)\\b",
+        "\\b(satanic|demonic)\\s+(jesus|mary|cross)\\b"
+      ]
+    }
+  ],
+  "fake_verse_checks": [
+    {
+      "pattern": "God helps those who help themselves",
+      "warning": "'God helps those who help themselves' is a proverb, not a Bible verse."
+    },
+    {
+      "pattern": "Money is the root of all evil",
+      "warning": "1 Timothy 6:10 says 'the love of money is a root of all kinds of evil,' not money itself."
+    }
+  ]
+}
