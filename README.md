@@ -24,16 +24,15 @@ See **[docs/API_SETUP.md](docs/API_SETUP.md)** for the full checklist.
 
 ## Architecture
 
-```
-User → Next.js Chat UI → FastAPI
-                          ├── Safety moderation (config/safety_rules.json)
-                          ├── RAG retrieval (ChromaDB or keyword fallback)
-                          ├── Bible verification (SQLite from local JSON)
-                          ├── LLM generation (OpenAI)
-                          └── Image generation (OpenAI DALL·E)
-```
+GraceGuide is a full-stack Christianity-focused AI assistant built with a Next.js chat frontend and a FastAPI backend. When a user sends a message, the frontend calls the backend chat API with the message, selected denomination, optional image flag, and conversation history.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for design decisions.
+On the backend, requests first pass through a rule-based safety layer defined in `config/safety_rules.json`, which blocks harmful, adversarial, or scripture-manipulating prompts before any AI call is made. Allowed requests then go through a retrieval step: the system searches the local Bible corpus for relevant verses using optional ChromaDB semantic search, with keyword search as a fallback. Retrieved verses are injected into a denomination-aware system prompt built from files in `/config`, so the model answers with verified Scripture rather than relying on memory alone.
+
+The Bible corpus itself comes from a local JSON file (`data/bible/web.json`) containing the full World English Bible, imported into SQLite for fast lookup and citation verification. After OpenAI generates a response, the backend extracts any scripture references from the output and verifies them against the local database. Unverified references trigger user-visible warnings, implementing a retrieve → generate → verify grounding strategy.
+
+For multimodal requests, image prompts are separately moderated and sanitized before being sent to OpenAI’s image API. Conversation memory is maintained per session on the backend, with the frontend persisting the session ID locally. Secrets such as the OpenAI API key live only in `backend/.env`, while prompts, safety rules, denominations, and book aliases remain editable config files rather than hardcoded application logic.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full design decisions.
 
 ## Quick Start
 
